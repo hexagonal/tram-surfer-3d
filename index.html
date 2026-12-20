@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#140e26">
+  <meta name="description" content="Race through Melbourne as Bobby or Billie. Ride tram roofs, grind rails and outrun a hungry dingo in this free 3D browser game.">
+  <title>Tram Surfer 3D</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main>
+  <canvas aria-label="Tram Surfer 3D running track"></canvas>
+  <section id="title">
+    <div class="art"></div>
+    <h1><img src="./docs/concepts/logo.png" alt="Tram Surfer 3D" width="2039" height="771"></h1>
+    <div id="actions">
+      <button id="surfer" aria-keyshortcuts="ArrowLeft ArrowRight">
+        <span aria-live="polite"></span>
+      </button>
+      <div class="start">
+        <button id="play" class="action"><i></i>Play</button>
+        <button id="practice">Practice</button>
+      </div>
+    </div>
+    <div id="chooser" hidden>
+      <header>
+        <h2>Practice</h2>
+        <span><kbd>R</kbd> Restart drill</span>
+      </header>
+      <div id="categories" role="group" aria-label="Practice category">
+        <button aria-controls="walls" aria-pressed="true">Wall Bounce</button>
+        <button aria-controls="classic" aria-pressed="false">Classic</button>
+      </div>
+      <div id="walls">
+        <button data-practice="smash">
+          <span>01</span>
+          <strong>Dingo Smash</strong>
+          On the awning, jump at the prints. Hold or swipe towards the wall.
+        </button>
+        <button data-practice="wallrail">
+          <span>02</span>
+          <strong>Wall to Rail</strong>
+          Jump towards the wall. Steer in as you kick to land on the centre rail.
+        </button>
+        <button data-practice="escape">
+          <span>03</span>
+          <strong>Wall Escape</strong>
+          Jump towards the wall. Stay in your lane to clear all three barriers.
+        </button>
+        <button data-practice="transfer">
+          <span>04</span>
+          <strong>Tram Transfer</strong>
+          Kick off the wall and steer in to land on the centre tram.
+        </button>
+        <button data-practice="double">
+          <span>05</span>
+          <strong>Double Trouble</strong>
+          Kick onto the tram. Step to the far awning and kick again.
+        </button>
+        <button data-practice="laneway">
+          <span>06</span>
+          <strong>Laneway</strong>
+          Kick three times. Switch sides between walls.
+        </button>
+      </div>
+      <div id="classic" hidden>
+        <button data-practice="switch">
+          <span>32 km/h</span>
+          <strong>Rail Switch</strong>
+          Ride all 4–6 rails. Jump at stripes, then steer. Jump off pink for the ticket!
+        </button>
+        <button data-practice="rush">
+          <span>32 km/h</span>
+          <strong>Roadworks</strong>
+          Avoid fences. Jump or duck through 3 gaps.
+        </button>
+        <button data-practice="art">
+          <strong>Art Tram Relay</strong>
+          Ride the yellow step. Follow the coins onto the awning.
+        </button>
+        <button data-practice="hook">
+          <strong>Hook Turn</strong>
+          Roll under the sign. Find the next gap and duck or jump!
+        </button>
+        <button data-practice="rail">
+          <strong>Rail Slide</strong>
+          Jump onto the rail, then up for the ticket.
+        </button>
+        <button data-practice="mega">
+          <strong>Mega Jump</strong>
+          Grab the bolt. Jump from purple for the mushroom!
+        </button>
+        <button data-practice="yarra">
+          <strong>Yarra River</strong>
+          Step sideways from ferry to pontoon.
+        </button>
+      </div>
+      <button id="back">Back</button>
+    </div>
+    <div class="controls">
+      <span><kbd>←</kbd><kbd>→</kbd> Move</span>
+      <span><kbd>↑</kbd> Jump</span>
+      <span><kbd>↓</kbd> Roll</span>
+      <span>Keys or swipe</span>
+    </div>
+  </section>
+  <section id="opening" aria-label="Opening chase" hidden>
+    <div id="caption" hidden>
+      <strong></strong>
+      <svg lang="ja" viewBox="0 0 100 26" role="img">
+        <g fill="none" stroke="currentColor" stroke-width="4">
+          <path aria-label="ボビー" d="M4 9H28M16 3V21Q16 24 10 23M9 13L4 22M23 13L28 22M34 4V18Q34 22 39 22H56M34 13L53 8M63 14H95M22 2L24 6M27 1L29 5M49 2L51 6M54 1L56 5"/>
+          <path aria-label="ビリー" d="M6 4V18Q6 22 11 22H28M6 13L25 8M21 2L23 6M26 1L28 5M38 3V15M56 3V12Q56 21 41 24M65 14H95"/>
+          <path aria-label="ディンゴ" d="M4 5H18M2 12H24M15 13Q15 21 6 24M20 2L22 7M25 1L27 6M28 18L45 8M38 13V25M50 5L59 10M51 23Q68 21 71 6M76 7H94V24M76 22H94M89 1L91 5M95 1L97 5"/>
+          <path aria-label="ガブッ！" d="M3 9H23L22 20Q22 24 15 23M12 3Q12 18 3 24M20 2L22 6M25 1L27 5M31 7H52Q50 21 35 24M48 1L50 5M53 1L55 5M60 10L63 17M68 9L70 16M78 9Q77 22 64 24M91 2V17M91 20V25"/>
+        </g>
+      </svg>
+    </div>
+    <img alt="Tram Surfer 3D" hidden>
+    <button id="skip">Skip <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0L10 7 0 14ZM10 0L20 7 10 14Z"/></svg></button>
+  </section>
+  <div id="hud" hidden>
+    <div class="stats"><strong id="score"></strong><b id="coins"></b></div>
+    <div class="route">Swanston St</div>
+    <div class="meters">
+      <span id="distance"></span> &nbsp; <span id="speed"></span>
+      <b id="skate" hidden>Skate</b>
+    </div>
+    <div id="deploy" hidden>
+      <strong>Skate Mode!</strong>
+      <svg lang="ja" role="img" aria-label="スケートモード！" viewBox="0 0 176 24">
+        <g fill="none" stroke="currentColor" stroke-width="3.6">
+          <path d="M3 5H17Q14 15 2 21M12 13L20 21"/>
+          <path d="M30 2Q29 9 24 14M29 7H44M38 7Q38 17 30 21"/>
+          <path d="M48 12H68M76 2V22M76 9L89 15"/>
+          <path d="M95 5H112M93 12H114M101 5V17Q101 20 104 20H112"/>
+          <path d="M118 12H138M146 2V22M146 9L159 15"/>
+          <path stroke-width="2.4" d="M154 3L157 8M159 2L162 7"/>
+          <path stroke-width="5" d="M171 2V15M171 17V22"/>
+        </g>
+      </svg>
+    </div>
+    <div id="timers">
+      <div id="switch-progress"></div>
+      <div id="danger"></div>
+      <div id="mega"></div>
+    </div>
+    <div id="prompts">
+      <div id="special"></div>
+      <div id="reward"></div>
+      <div id="hint"></div>
+    </div>
+  </div>
+  <section id="overlay" hidden>
+    <h2></h2>
+    <div id="results"></div>
+    <div id="ticket" hidden>
+      <svg viewBox="0 0 262 74" role="img" aria-label="Souvenir tram ticket with a dingo punch">
+        <path fill="#ffdf88" fill-rule="evenodd" stroke="#140e26" stroke-width="3" d="M3 3H259V28A9 9 0 0 0 259 46V71H3V46A9 9 0 0 0 3 28Z M210 16L221 25H229L240 16L238 33L242 39L232 46L228 52H222L218 46L208 39L212 33Z"/>
+        <path stroke="#ce5141" stroke-dasharray="4 3" stroke-width="2" d="M196 5V69"/>
+        <g stroke="#140e26" stroke-width="2.5" stroke-linejoin="round">
+          <path fill="#34ffcf" d="M23 54V24Q23 18 30 18H54Q61 18 61 24V54L56 59H28Z"/>
+          <path fill="#fff7db" d="M27 26H57V40H27Z M37 26V40 M47 26V40 M42 18L34 13H50L42 18 M32 59L27 65 M52 59L57 65 M23 48H61"/>
+          <circle cx="42" cy="48" r="5" fill="#ffdf26"/>
+        </g>
+        <g fill="#140e26">
+          <text x="72" y="26" font-size="14" letter-spacing="2">Melbourne</text>
+          <text x="71" y="49" font-size="24">Rail Pass</text>
+          <path stroke="#ce5141" stroke-width="5" d="M73 57H181"/>
+          <text id="count" x="225" y="68" font-size="18" text-anchor="middle"></text>
+        </g>
+      </svg>
+    </div>
+    <button id="again" class="action"></button>
+    <button id="next-drill" hidden>Next drill</button>
+    <button id="home">Main menu</button>
+  </section>
+  <div class="tools">
+    <span class="record">Best <b id="best"></b></span>
+    <button id="sound" aria-label="Mute sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 8H6L12 3V21L6 16H2Z"/>
+        <g stroke="currentColor" stroke-width="2.3" fill="none">
+          <path id="on" d="M15 7Q20 12 15 17 M18 4Q26 12 18 20"/>
+          <path id="off" d="M15 9L22 16M15 16L22 9"/>
+        </g>
+      </svg>
+    </button>
+    <button id="pause" hidden aria-label="Pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+    </button>
+  </div>
+  <div id="error" hidden>3D unavailable. Enable WebGL 2 to play.</div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
